@@ -99,10 +99,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  void _showUnsupportedProvider(String provider) {
-    _showMessage('$provider 로그인은 현재 API에서 지원하지 않습니다.');
-  }
-
   void _showMessage(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -382,14 +378,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     icon: const _KakaoMark(),
                     label: '카카오로 로그인',
                   ),
-                  const SizedBox(height: 12),
-                  _SocialLoginButton(
-                    onPressed: _busy
-                        ? null
-                        : () => _showUnsupportedProvider('네이버'),
-                    icon: const _NaverMark(),
-                    label: '네이버로 로그인',
-                  ),
+
+                  //const SizedBox(height: 12),
                 ],
               ),
             ),
@@ -468,31 +458,6 @@ class _KakaoMark extends StatelessWidget {
     );
   }
 }
-
-class _NaverMark extends StatelessWidget {
-  const _NaverMark();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 22,
-      height: 22,
-      decoration: BoxDecoration(
-        color: const Color(0xFF03C75A),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      alignment: Alignment.center,
-      child: const Text(
-        'N',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-    );
-  }
-} //네이버만 직접그리네 뭐야 이거
 
 class _PasswordResetDialog extends StatefulWidget {
   const _PasswordResetDialog();
