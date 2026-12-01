@@ -763,7 +763,7 @@ class _LedgerPageState extends State<LedgerPage> {
                                     size: 18,
                                   ),
                                   label: const Text(
-                                    '영수증 OCR',
+                                    '영수증 인식',
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w800,
